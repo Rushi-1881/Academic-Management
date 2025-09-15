@@ -1,0 +1,106 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><title>Students</title>
+  <style>
+    body {
+    font-family: Georgia, 'Times New Roman', Times, serif, sans-serif;
+    margin: 30px;
+
+    /* Background color fallback */
+    background-color: #FF78AC;
+     background: #FF78AC url('/images/image.jpg') no-repeat center center;
+    background-size: cover;  /* image full screen cover kare */
+}
+
+
+    h1{margin-bottom:10px}
+    a.btn,button{padding:6px 10px;background:#FF78AC;color:white;border:0;border-radius:6px;cursor:pointer;text-decoration:none}
+    table{width:100%;border-collapse:collapse;background:#fff}
+    th,td{border:1px solid #ddd;padding:12px;text-align:left}
+    th{background:#FF78AC;color:#fff}
+    .row{display:flex;gap:24px;margin:20px 0}
+    .card{background:#FF921C;border:1px solid #ddd;border-radius:12px;padding:24px}
+   .card {
+    background:#A8D5E3;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease; /* smooth transition */
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-4px);             /* thoda upar uthna */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* subtle shadow */
+}
+    input[type=text]{padding:6px}
+
+
+    
+  </style>
+</head>
+<body>
+<h1>Students</h1>
+<div style="margin-bottom:10px">
+  <a class="btn" href="/dashboard">Dashboard</a>
+  <a class="btn" href="/logout">Logout</a>
+</div>
+
+<div class="row">
+  <!-- Search -->
+  <div class="card" style="flex:1">
+    <h3>Search by ID</h3>
+    <form method="get" action="/students/search">
+      <input type="text" name="id" placeholder="Student ID">
+      <button type="submit">Search</button>
+      <a class="btn" href="/students">Reset</a>
+    </form>
+  </div>
+
+  <!-- Add -->
+  <div class="card" style="flex:1">
+    <h3>Add New Student</h3>
+    <form th:action="@{/students}" th:object="${student}" method="post">
+      <div><input th:field="*{name}" placeholder="Name" required></div>
+      <div><input th:field="*{gender}" placeholder="Gender (Male/Female)" required></div>
+      <div><input th:field="*{year}" placeholder="Year (e.g. FY/SY/TY or 2024)" required></div>
+      <div><input th:field="*{attendance}" placeholder="Attendance %" type="number" min="0" max="100"></div>
+      <div><input th:field="*{marks}" placeholder="Marks %" type="number" min="0" max="100"></div>
+      <div><input th:field="*{address}" placeholder="Address"></div>
+      <div><input th:field="*{phone}" placeholder="Phone"></div>
+      <button type="submit">Add</button>
+    </form>
+  </div>
+</div>
+
+<!-- List -->
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Name</th><th>Gender</th><th>Year</th>
+        <th>Attendance</th><th>Marks</th><th>Phone</th><th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="s : ${students}">
+        <td th:text="${s.id}"></td>
+        <td th:text="${s.name}"></td>
+        <td th:text="${s.gender}"></td>
+        <td th:text="${s.year}"></td>
+        <td th:text="${s.attendance}"></td>
+        <td th:text="${s.marks}"></td>
+        <td th:text="${s.phone}"></td>
+        <td>
+          <a th:href="@{/students/{id}/edit(id=${s.id})}" class="btn">Edit</a>
+          <form th:action="@{/students/{id}/delete(id=${s.id})}" method="post" style="display:inline">
+            <button type="submit" style="background:#e74c3c">Delete</button>
+          </form>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
